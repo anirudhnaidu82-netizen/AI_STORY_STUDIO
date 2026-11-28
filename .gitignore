@@ -1,0 +1,19 @@
+# Python environments and caches
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# User projects and generated media
+workspace/
+output/
+
+# Local configuration and editor data
+.env
+.env.*
+!.env.example
+.vscode/
