@@ -8,10 +8,35 @@ export interface ProjectCreate {
   description?: string
 }
 
+export interface ProjectUpdate {
+  name: string
+  description: string
+}
+
 export interface ProjectResponse {
   id: number
   name: string
   description: string
+  created_at: string
+  updated_at: string
+}
+
+export interface ChapterCreate {
+  title: string
+  content?: string
+}
+
+export interface ChapterUpdate {
+  title: string
+  content: string
+}
+
+export interface ChapterResponse {
+  id: number
+  project_id: number
+  title: string
+  content: string
+  position: number
   created_at: string
   updated_at: string
 }
@@ -62,9 +87,29 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   getHealth: () => request<HealthResponse>('/health'),
   getProjects: () => request<ProjectResponse[]>('/projects'),
+  getProject: (projectId: number) => request<ProjectResponse>(`/projects/${projectId}`),
   createProject: (project: ProjectCreate) =>
     request<ProjectResponse>('/projects', {
       method: 'POST',
       body: JSON.stringify(project),
     }),
+  updateProject: (projectId: number, project: ProjectUpdate) =>
+    request<ProjectResponse>(`/projects/${projectId}`, {
+      method: 'PUT',
+      body: JSON.stringify(project),
+    }),
+  getChapters: (projectId: number) =>
+    request<ChapterResponse[]>(`/projects/${projectId}/chapters`),
+  createChapter: (projectId: number, chapter: ChapterCreate) =>
+    request<ChapterResponse>(`/projects/${projectId}/chapters`, {
+      method: 'POST',
+      body: JSON.stringify(chapter),
+    }),
+  updateChapter: (projectId: number, chapterId: number, chapter: ChapterUpdate) =>
+    request<ChapterResponse>(`/projects/${projectId}/chapters/${chapterId}`, {
+      method: 'PUT',
+      body: JSON.stringify(chapter),
+    }),
+  deleteChapter: (projectId: number, chapterId: number) =>
+    request<void>(`/projects/${projectId}/chapters/${chapterId}`, { method: 'DELETE' }),
 }

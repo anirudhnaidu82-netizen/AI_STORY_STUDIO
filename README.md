@@ -1,6 +1,13 @@
 # AI_STORY_STUDIO
 Open-source AI-powered story and cinematic video production studio.
 
+## Project Documentation
+
+- [Project handoff](docs/PROJECT_HANDOFF.md): architecture, versions, database, API, and local commands.
+- [Development history](docs/DEVELOPMENT_HISTORY.md): completed phases, fixes, verification, and Git state.
+- [Next steps](docs/NEXT_STEPS.md): roadmap and proposed Story Outline and Screenplay Studio module.
+- [Phase 1 foundation notes](docs/PHASE_1.md)
+
 ## Phase 1 Local Setup
 
 ### Backend
