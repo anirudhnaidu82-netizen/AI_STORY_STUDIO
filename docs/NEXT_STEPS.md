@@ -1,67 +1,35 @@
 # AI Story Studio: Next Steps
 
-Snapshot date: 2026-11-29
+Updated: 2026-11-29
 
-## Current Position
+## Current position
 
-Phase 1 is committed on `main`. Phase 2.1 (project and chapter management) is implemented and verified but remains uncommitted in the working tree. Review the current diff and preserve it before starting another module. Do not assume the Phase 1 commit contains the Phase 2.1 code.
+Phases 1, 2.1 and 2.2A–2.2D are implemented. The current app supports local projects, episodes/chapters, reusable characters, story outline beats and ordered scene breakdowns. Phase 2.2 is complete from a code and automated-test perspective. Browser verification remains outstanding because the browser-control connection was unavailable during Phase 2.2D.
 
-The next planned module is **Story Outline and Screenplay Studio** (the following Phase 2 module). It is a roadmap item only; implementation has not started. Do not add screenplay generation as part of project handoff or Phase 2.1 maintenance.
+The latest committed checkpoint is `3a2326a` (Phase 2.1). Phase 2.2 work and current documentation updates are uncommitted. Do not commit or push without explicit approval.
 
-## Roadmap
+## Suggested next module: Phase 2.3 — Manual Screenplay Studio
 
-1. Review and approve the current Phase 2.1 working-tree changes; decide separately whether to create a local checkpoint. Do not push without explicit approval.
-2. Stabilize the project/chapter data contract and agree on the outline/screenplay editing workflow before coding.
-3. Design persistence for story outlines and screenplay documents, linked to a project and, where useful, a chapter. Prefer additive tables and explicit version/ordering semantics. Avoid changing existing project/chapter records.
-4. Add Pydantic request/response schemas and SQLAlchemy models, then service functions and project-scoped API routes.
-5. Add isolated backend tests for validation, CRUD, project ownership, ordering/version behavior, and preservation of existing projects and chapters.
-6. Add typed functions to `frontend/src/services/api.ts` and build small feature components for outlining and screenplay text editing. Keep the existing dashboard and chapter workspace intact.
-7. Add frontend API/component behavior tests, loading/empty/error states, and a clear save state. Build and lint after the module is wired.
-8. Verify the complete workflow against a local test project and SQLite, including reload persistence. Do not generate or overwrite user project content during verification.
+Plan before implementation:
 
-## Next Planned Module: Story Outline and Screenplay Studio
+1. Decide whether a screenplay document belongs directly to a chapter and how it relates to scenes or outline beats.
+2. Decide whether draft history/autosave is needed. Start with explicit manual save unless a stronger need is agreed.
+3. Design an additive persistence model and a schema evolution plan. `Base.metadata.create_all()` creates missing tables but does not migrate changed existing columns; consider Alembic before any non-additive change.
+4. Add backend schemas, services, routes and tests against the isolated pytest database.
+5. Add a typed frontend API and a plain-text editor with loading, error and save feedback. Preserve the current project, character, outline and scene workflows.
+6. Verify reload persistence using only temporary project data or an isolated database.
 
-Recommended initial scope:
+Keep screenplay content user-authored. Do not silently convert outlines or scenes into screenplay text. AI-assisted drafting is a separate optional future module, not a dependency of a manual editor.
 
-- Create, view, edit, and order outline sections/beats for a selected project.
-- Provide a deliberate transition from outline material into screenplay drafting; do not silently transform or overwrite a chapter.
-- Store screenplay text as user-authored data, associated with its project and optionally its chapter/outline section.
-- Support ordinary manual editing first. AI-assisted generation is a separate optional provider feature and must not become a dependency of this module.
-- Include validation, empty/loading/error states, save feedback, and recovery from backend errors.
+## Later production capabilities
 
-Potential backend API shape (design proposal, not implemented):
+The long-term objective includes consistent characters, storyboards, 2D animation, narration, music, sound effects, subtitles and video export. None of those generation or rendering capabilities is implemented yet. Before selecting models or tools, review licenses, local hardware needs and whether any feature would require a paid/cloud dependency. Do not introduce mandatory subscriptions or paid APIs.
 
-- Project-scoped outline list/create/update/reorder operations.
-- Project- or chapter-scoped screenplay document list/create/update operations.
-- Stable IDs, explicit ordering, timestamps, and clear ownership checks.
+## Current limitations to keep in view
 
-Finalize endpoint names and payload fields from the user-approved data model before implementation; do not treat these examples as an existing contract.
-
-## Technical Dependencies and Sequence
-
-Existing building blocks:
-
-- FastAPI routers and dependency-injected SQLAlchemy sessions.
-- SQLAlchemy 2.0 models and Pydantic 2 request/response schemas.
-- SQLite at `workspace/ai_story_studio.db`.
-- A test fixture that redirects pytest to a temporary SQLite file.
-- A typed React API service and Vite `/api` proxy.
-- React dashboard dialogs and project/chapter workspace patterns.
-
-Implementation sequence:
-
-1. **Data design:** Confirm whether outlines and screenplay documents are separate entities, their relationship to chapters, and whether document revisions/history are required.
-2. **Schema evolution plan:** Current startup uses `Base.metadata.create_all()`, which creates missing tables but does not migrate changed columns. For additive new tables, confirm a safe initialization plan; before altering existing tables, evaluate a migration tool such as Alembic rather than relying on `create_all()`.
-3. **Backend first:** Add models/schemas/services/routes and focused pytest coverage. Keep the test database isolated and verify legacy rows are untouched.
-4. **Typed frontend API:** Add only methods matching the finalized backend schemas.
-5. **Editor UI:** Build outline navigation and a plain-text screenplay editor with explicit save/loading/error states. Do not introduce rich-text/editor libraries without a concrete requirement and approval.
-6. **End-to-end verification:** Run backend tests, frontend tests, TypeScript build and lint; test create/edit/reload persistence using a clearly labeled temporary project.
-7. **Checkpoint:** Review `git diff`, database effects, and ignored artifact rules. Commit only with user approval; do not push without approval.
-
-## Constraints to Carry Forward
-
-- No mandatory paid APIs, subscriptions, credits, or cloud services.
-- No AI models, image generation, or video generation in this next module.
-- No Docker, Redis, Celery, or unrelated infrastructure.
-- Preserve user project records and media; never run destructive database or Git commands.
-- Work one module at a time and stop for review before advancing beyond the approved scope.
+- No schema migration framework is installed; additive tables are handled by startup `create_all()`.
+- No frontend DOM/component test framework is installed. The current frontend tests cover the API client.
+- Browser-based end-to-end verification should be completed when browser control is available.
+- Outline/scene durations are estimates only; five minutes is a guide, not an enforced episode length.
+- Do not test against or replace `workspace/ai_story_studio.db`; backend pytest is configured to use a temporary SQLite file.
+- Preserve existing project, chapter and character records. Character deletion is explicitly blocked while it is assigned to a scene.

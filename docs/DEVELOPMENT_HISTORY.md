@@ -2,79 +2,52 @@
 
 Snapshot date: 2026-11-29
 
-## Phase 1: Application Foundation
+## Phase 1 — Application foundation
 
-Phase 1 established a local-first React + TypeScript + Vite frontend and FastAPI + SQLite backend. Python 3.12.10 was installed alongside the existing Python 3.14.0, and the backend virtual environment was created at `backend/.venv/`.
+Established the local-first React + TypeScript + Vite frontend, FastAPI backend, SQLAlchemy and SQLite. Added project settings, database sessions, health/project endpoints, and an isolated pytest database. Python 3.12 was installed alongside the existing Python 3.14 and is used by `backend/.venv`.
 
-The backend foundation added settings, SQLAlchemy engine/session management, the `Project` model, Pydantic project schemas, health and project-list/create routes, and isolated pytest configuration. The frontend began as a Vite React shell. Root ignore rules keep the virtual environment, build output, caches, workspace database, and generated output out of source control.
+## Frontend/backend integration
 
-### Phase 1 Checkpoint
+Added the typed frontend API client and Vite `/api` proxy. The initial browser flow checked backend health and listed/created projects.
 
-- Commit: `63eef83fe42f4d226d60c8387306608cad953440`
-- Subject: `Complete Phase 1 application foundation and frontend integration`
-- Branch at this history snapshot: `main`
-- Python 3.14 was preserved; Python 3.12 was installed separately and used by the project venv.
+## Phase 2.1 — Project and chapter management
 
-## Frontend/Backend Integration
+Added project detail/update behavior and chapter CRUD with project ownership and stable chapter order. Reorganized the React UI into the cinematic dark-and-gold project dashboard, project library and chapter workspace. This phase was verified and committed as `3a2326a` (`Complete Phase 2.1 project and chapter management`).
 
-A reusable typed TypeScript API client was added. The Vite development server proxies `/api` to FastAPI. The first working frontend flow checked `/api/health`, listed projects, and created projects using only the existing Pydantic `name` and `description` request fields.
+Existing project and chapter rows were retained. The current workspace database has seven projects and one chapter at the Phase 2.2D read-only check.
 
-The live integration check created project ID 5, `Frontend Integration Check 20261129`, and verified that it appeared through the proxy and persisted in SQLite.
+## Phase 2.2A — Database foundation
 
-## Phase 2.1: Story Project and Chapter Management
+Added SQLAlchemy models for project-owned reusable characters, chapter-owned outline beats and scenes, and the scene-character join table. Added Pydantic schemas and registered all models before `Base.metadata.create_all()`. SQLite foreign-key enforcement and database checks protect new ownership relationships. Existing Project/Chapter model definitions were not changed.
 
-Phase 2.1 added project retrieval and update operations, an additive `chapters` table, chapter CRUD routes/services/schemas, and project-scoped chapter validation. The React interface was reorganized as a dark cinematic Story Studio dashboard with a project library, project dialogs, a chapter workspace, and chapter dialogs.
+Added isolated tests for table creation, relationships, ownership and preservation of existing-style project/chapter rows.
 
-The live UI check created project ID 7, renamed it to `Phase 2.1 Workspace Check - Updated`, created and edited chapter ID 1, then created and deleted a temporary second chapter to verify deletion. Reopening the project after reload returned the persisted project and remaining chapter. Original project IDs 1-6 were confirmed still present.
+## Phase 2.2B — Backend APIs
 
-No screenplay generation, AI provider, model, image generation, or video generation was introduced.
+Added project-scoped character CRUD; chapter-scoped outline-beat and scene CRUD; and transactional order endpoints. Services validate chapter/project ownership, scene beat links and character assignments. Reorder requests reject duplicates, missing IDs and IDs outside the requested chapter. Character deletion returns 409 while a character remains assigned to scenes.
 
-## Bugs and Corrections
+## Phase 2.2C — Frontend Story Outline Studio
 
-- **Test client schema was missing:** The initial API test client did not reliably execute the application startup hook, so project insertion failed with `no such table`. Schema creation is now registered in the FastAPI lifespan and also performed at import for test-client use.
-- **Tests wrote to application SQLite:** Early Phase 1 tests used the real workspace database and created four `Test Story` rows. `backend/tests/conftest.py` now redirects the settings environment variable to a temporary SQLite file before importing the app, disposes the test engine, and cleans up its temporary directory.
-- **VS Code selected the wrong Python environment:** Pylance initially reported installed FastAPI/SQLAlchemy packages as unresolved. Selecting `backend/.venv/Scripts/python.exe` resolved those environment diagnostics; the Python 3.14 installation remained intact.
-- **React effect lint warning:** Project-list loading originally reset state synchronously inside an effect. Loading is now derived from the completed refresh key, eliminating the warning.
-- **Frontend API test mock mismatch:** The first project read test mock returned a list for the detail route. The mock was corrected to return a single project for `/api/projects/{id}`.
-- **CSS compatibility diagnostic:** The chapter preview initially used only `-webkit-line-clamp`; the standard `line-clamp` declaration was added alongside the WebKit behavior.
-- **Long project names overflowed the sidebar:** Sidebar flex children were constrained so project labels truncate rather than expanding the viewport.
+Added project-level character management and an episode workspace with Outline, Scenes and Characters tabs. Users can author and order beats/scenes, assign project characters and optionally link scenes to outline beats. Duration estimates contribute to a displayed scene total against a five-minute planning guide. Existing project/chapter workflows remain available.
 
-## Verification History
+Added frontend API client coverage. The frontend test setup uses Node's built-in runner and does not include a DOM/component testing framework, so component tests were not added.
 
-### Phase 1
+## Phase 2.2D — Final integration and verification
 
-- Backend API tests passed.
-- React + TypeScript production build passed.
-- Frontend lint passed.
-- Live health endpoint and Vite-to-FastAPI proxy were checked.
-- Project creation through the frontend was confirmed in SQLite.
+- Backend suite: 14 passed with Python 3.12.10 and the temporary pytest SQLite database.
+- Frontend API tests: 7 passed.
+- Oxlint: passed without warnings.
+- TypeScript and Vite production build: passed.
+- API paths and payloads were reviewed against the backend routers/schemas.
+- Read-only local smoke checks confirmed backend health, the new routes in OpenAPI, and HTTP 200 from the frontend dev server.
+- Read-only Project/Chapter row snapshots before and after tests had the same SHA-256 digest. The workspace database still contained seven projects (IDs 1–7) and one chapter.
+- Interactive browser UI verification could not be performed: the available computer-use browser connection was unavailable. Persistence across an actual browser refresh remains to be checked.
+- One existing test warning remains: Starlette imports AnyIO's deprecated `BlockingPortal` alias.
 
-### Phase 2.1 (latest recorded verification)
+## Scope not implemented
 
-- Backend: `5 passed`; one existing Starlette `BlockingPortal` deprecation warning.
-- Frontend API service tests: `4 passed` using Node's built-in test runner.
-- `npm run build`: passed.
-- `npm run lint`: passed.
-- VS Code Problems for relevant code: no errors.
-- Live create/edit/open and chapter create/edit/delete workflows completed.
-- Direct read-only SQLite inspection confirmed the project and chapter persisted and project IDs 1-6 remained.
-- Desktop and 390px mobile viewport checks found no horizontal overflow.
+No screenplay editor, AI provider or story generation, image generation, animation, audio generation, video generation/rendering, or publishing workflow has been added. Phase 2.2 contains only manually authored outline, character and scene planning.
 
-## Current Git State
+## Current Git state
 
-The Phase 1 commit remains `63eef83fe42f4d226d60c8387306608cad953440` on `main`. Phase 2.1 implementation changes are present in the working tree but were not committed or pushed. The three handoff documents and README links are also documentation-only working-tree changes; no commit is being made as part of this handoff task.
-
-At this snapshot, the Phase 2.1 working-tree changes cover:
-
-- Backend: project update/detail routes and schemas; chapter model, schema, service, and routes; application router registration; and CRUD/validation tests.
-- Frontend: dashboard composition and styling; project and chapter dialogs/workspaces/sidebar; typed project/chapter API methods; and four API client tests plus the `npm test` script.
-- Documentation: `README.md` links and the three handoff/history/roadmap files.
-
-Use `git status --short --branch` for the exact path-level status; do not assume any of these changes have been committed.
-
-Check the current state before continuing:
-
-```powershell
-git status --short --branch
-git log -1 --oneline
-```
+The latest committed checkpoint is `3a2326a` on `main`. Phase 2.2A–2.2D implementation and documentation updates remain in the working tree and are not committed or pushed. Review `git status --short --branch` before any future checkpoint.

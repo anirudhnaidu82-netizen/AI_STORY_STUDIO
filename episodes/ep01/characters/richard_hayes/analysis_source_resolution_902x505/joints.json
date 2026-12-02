@@ -1,0 +1,271 @@
+{
+  "status": "PARTIAL",
+  "source": {
+    "path": "episodes/ep01/characters/richard_hayes/reference/richard_hayes_reference_sheet.png",
+    "physical_pdf_page_1_based": 15,
+    "width_px": 902,
+    "height_px": 505,
+    "sha256_before_analysis": "95BAEA7D16974BD609D135B153B868BDC3E8DF064145CD18F01BFB14299DF829"
+  },
+  "coordinate_convention": "pixel coordinates, origin at top-left; bounds are approximate inclusive endpoints",
+  "views": [
+    {
+      "id": "front_full_body",
+      "type": "full_body_front",
+      "bbox_px": {
+        "y_min": 30,
+        "y_max": 484,
+        "x_min": 22,
+        "x_max": 169
+      },
+      "confidence": "low_to_moderate_visual_read",
+      "notes": "Computed threshold-proxy tight bounds; approximate segmentation of raster, not source alpha."
+    },
+    {
+      "id": "profile_full_body",
+      "type": "full_body_profile_facing_right",
+      "bbox_px": {
+        "x_min": 209,
+        "y_min": 31,
+        "x_max": 300,
+        "y_max": 480
+      },
+      "confidence": "low_visual_read"
+    },
+    {
+      "id": "three_quarter_full_body",
+      "type": "full_body_three_quarter",
+      "bbox_px": {
+        "x_min": 329,
+        "y_min": 29,
+        "x_max": 464,
+        "y_max": 484
+      },
+      "confidence": "low_visual_read"
+    },
+    {
+      "id": "expression_1",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 484,
+        "y_min": 33,
+        "x_max": 604,
+        "y_max": 231
+      },
+      "description": "neutral or concerned; visual description only"
+    },
+    {
+      "id": "expression_2",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 621,
+        "y_min": 33,
+        "x_max": 741,
+        "y_max": 231
+      },
+      "description": "mild smile; visual description only"
+    },
+    {
+      "id": "expression_3",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 756,
+        "y_min": 33,
+        "x_max": 875,
+        "y_max": 231
+      },
+      "description": "sad or worried; visual description only"
+    },
+    {
+      "id": "expression_4",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 484,
+        "y_min": 274,
+        "x_max": 604,
+        "y_max": 476
+      },
+      "description": "angry or frowning; visual description only"
+    },
+    {
+      "id": "expression_5",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 621,
+        "y_min": 274,
+        "x_max": 741,
+        "y_max": 476
+      },
+      "description": "crying or distressed; visual description only"
+    },
+    {
+      "id": "expression_6",
+      "type": "head_shoulders",
+      "bbox_px": {
+        "x_min": 756,
+        "y_min": 274,
+        "x_max": 875,
+        "y_max": 476
+      },
+      "description": "startled, open mouth; visual description only"
+    }
+  ],
+  "foreground_mask": {
+    "status": "computed_threshold_proxy",
+    "reason": "Binary RGB-distance mask of front-view ROI; not source alpha or semantic ground truth.",
+    "front_figure_bbox_visual_px": {
+      "y_min": 30,
+      "y_max": 484,
+      "x_min": 22,
+      "x_max": 169
+    },
+    "front_figure_bbox_size_visual_px": {
+      "width": 148,
+      "height": 455
+    },
+    "bbox_aspect_ratio_width_over_height_calculated": 0.3253,
+    "bbox_center_px_calculated": {
+      "x": 95.5,
+      "y": 257
+    },
+    "algorithm": "Within x=0..179,y=0..504, foreground if Euclidean RGB distance from sample (5,5), RGB(245,239,223), is >55; white=foreground, black=background.",
+    "threshold_55_pixel_count": 41086,
+    "nearby_threshold_stability": [
+      {
+        "bbox_px": {
+          "x_min": 22,
+          "y_max": 484,
+          "x_max": 169,
+          "y_min": 30
+        },
+        "threshold": 55
+      },
+      {
+        "bbox_px": {
+          "x_min": 22,
+          "y_max": 484,
+          "x_max": 169,
+          "y_min": 30
+        },
+        "threshold": 75
+      },
+      {
+        "bbox_px": {
+          "x_min": 0,
+          "y_max": 504,
+          "x_max": 179,
+          "y_min": 27
+        },
+        "threshold": 35
+      }
+    ],
+    "output_path": "front_full_body_foreground_mask_threshold55.png"
+  },
+  "colors": {
+    "status": "sampled_pixels_plus_visual_families",
+    "samples_rgb": [
+      {
+        "coordinate_px": {
+          "y": 42,
+          "x": 93
+        },
+        "region": "hair",
+        "rgb": [
+          132,
+          123,
+          118
+        ]
+      },
+      {
+        "coordinate_px": {
+          "y": 75,
+          "x": 94
+        },
+        "region": "face_skin",
+        "rgb": [
+          220,
+          170,
+          143
+        ]
+      },
+      {
+        "coordinate_px": {
+          "y": 180,
+          "x": 72
+        },
+        "region": "cardigan",
+        "rgb": [
+          113,
+          105,
+          102
+        ]
+      },
+      {
+        "coordinate_px": {
+          "y": 130,
+          "x": 82
+        },
+        "region": "shirt",
+        "rgb": [
+          194,
+          207,
+          213
+        ]
+      },
+      {
+        "coordinate_px": {
+          "y": 340,
+          "x": 75
+        },
+        "region": "trousers",
+        "rgb": [
+          79,
+          84,
+          87
+        ]
+      },
+      {
+        "coordinate_px": {
+          "y": 468,
+          "x": 60
+        },
+        "region": "shoe",
+        "rgb": [
+          115,
+          84,
+          63
+        ]
+      }
+    ],
+    "garment_families_estimated": {
+      "cardigan": "muted charcoal gray",
+      "shirt": "pale blue",
+      "trousers": "dark slate",
+      "shoes": "brown",
+      "hair": "gray",
+      "skin": "light peach"
+    },
+    "reason": "Single-pixel RGB readings at visually inspected interior coordinates. Exact raster samples, not representative palette averages; antialiasing and local shading remain."
+  },
+  "joints": {
+    "status": "not_measured",
+    "landmarks": [],
+    "reason": "The available 902x505 crop supports coarse pose/view identification but not defensible anatomical joint coordinates or rigging landmarks."
+  },
+  "additional_source_needed": "Original Gemini PDF or uncropped lossless physical page 15 render at 300–600 dpi, and preferably the layered/original character artwork, for a reviewed foreground mask, interior color samples and joint-landmark measurements.",
+  "repository_verification_2026_12_02": {
+    "status": "verified_assets_open_and_recorded_hashes_match",
+    "reference_sheet_sha256_verified": "95BAEA7D16974BD609D135B153B868BDC3E8DF064145CD18F01BFB14299DF829",
+    "study_page_sha256_verified": "AD0816919BBD1187ED218801025BA7416C50E6F4ABF5EC776FE38848B054100B",
+    "extraction_record_sha256_verified": "04B2C17D41728EED8866C335BBABE23686C6A5F6F3FD0439878043E52E023AEF",
+    "mask_visual_check": "opens_successfully; threshold proxy with interior holes and linework, not production alpha",
+    "asset_blueprint_readiness": "not_ready",
+    "notes": "No new anatomical or joint measurements were added. Background remains an unaltered full-page render with white margins."
+  },
+  "scene_1_blueprint": {
+    "writing": "Front or three-quarter upright pose; elbows flexed toward desk, hands near writing surface. Hand/tool placement must be designed because no writing pose is shown.",
+    "chest_clutch": "Bring both forearms inward with hands overlapping at sternum and shoulders raised; exact coordinates are new design, not measured from sheet.",
+    "collapse": "Design staged torso pitch and knee flexion followed by controlled descent; ground contact and occlusion are not represented in the upright reference poses.",
+    "background": "Use physical PDF page 18 study illustration as the background plate; crop page margins only as a future composition step after framing review."
+  }
+}

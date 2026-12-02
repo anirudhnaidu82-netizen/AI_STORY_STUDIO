@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=ai_story_studio
+X-Python-2-Compatible=false
+Name=AI STORY STUDIO
+Comment=Import, review, approve, export, and validate AI STORY STUDIO artwork

@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "ep01",
+    "title": "THE UNFINISHED LINE",
+    "series": "THE LAST LEDGER",
+    "episode_number": 1,
+    "target_duration_seconds": 78,
+    "language": "en",
+    "status": "assets_needed",
+    "logline": "",
+    "script_source": "User-supplied definitive four-scene script in this project task."
+  },
+  "characters": [
+    {"id": "richard_hayes", "name": "Richard Hayes", "age": 58, "asset_ids": ["character_richard_hayes"]},
+    {"id": "ethan_hayes", "name": "Ethan Hayes", "age": 25, "asset_ids": ["character_ethan_hayes"]},
+    {"id": "daniel_hayes", "name": "Daniel Hayes", "age": 31, "asset_ids": ["character_daniel_hayes"]},
+    {"id": "victoria_hayes", "name": "Victoria Hayes", "age": 54, "asset_ids": ["character_victoria_hayes"]}
+  ],
+  "locations": [
+    {"id": "private_study", "name": "Private study", "asset_ids": ["background_private_study"]},
+    {"id": "hospital_room", "name": "Hospital room", "asset_ids": ["background_hospital_room"]},
+    {"id": "living_room", "name": "Living room", "asset_ids": ["background_living_room"]},
+    {"id": "location_4", "name": "TBD (fourth recurring series location; not used in Episode 1)", "asset_ids": ["background_location_4"]}
+  ],
+  "assets": [
+    {"id": "character_richard_hayes", "category": "character", "filename": "", "path": "episodes/ep01/characters/richard_hayes/", "format": "", "readiness": "missing", "notes": "No character artwork found.", "character_id": "richard_hayes"},
+    {"id": "character_ethan_hayes", "category": "character", "filename": "", "path": "episodes/ep01/characters/ethan_hayes/", "format": "", "readiness": "missing", "notes": "No character artwork found.", "character_id": "ethan_hayes"},
+    {"id": "character_daniel_hayes", "category": "character", "filename": "", "path": "episodes/ep01/characters/daniel_hayes/", "format": "", "readiness": "missing", "notes": "No character artwork found.", "character_id": "daniel_hayes"},
+    {"id": "character_victoria_hayes", "category": "character", "filename": "", "path": "episodes/ep01/characters/victoria_hayes/", "format": "", "readiness": "missing", "notes": "No character artwork found.", "character_id": "victoria_hayes"},
+    {"id": "character_claire_bennett", "category": "character", "filename": "", "path": "episodes/ep01/characters/claire_bennett/", "format": "", "readiness": "missing", "notes": "Series inventory only; Claire does not appear in Episode 1.", "character_id": "claire_bennett"},
+    {"id": "background_private_study", "category": "background", "filename": "", "path": "episodes/ep01/backgrounds/", "format": "", "readiness": "missing", "notes": "No approved private study background found.", "location_id": "private_study"},
+    {"id": "background_hospital_room", "category": "background", "filename": "", "path": "episodes/ep01/backgrounds/", "format": "", "readiness": "missing", "notes": "No approved hospital room background found.", "location_id": "hospital_room"},
+    {"id": "background_living_room", "category": "background", "filename": "", "path": "episodes/ep01/backgrounds/", "format": "", "readiness": "missing", "notes": "No approved living room background found.", "location_id": "living_room"},
+    {"id": "background_location_4", "category": "background", "filename": "", "path": "episodes/ep01/backgrounds/", "format": "", "readiness": "missing", "notes": "Fourth recurring series location is not identified.", "location_id": "location_4"},
+    {"id": "prop_brass_key", "category": "prop", "filename": "", "path": "episodes/ep01/props/", "format": "", "readiness": "missing", "notes": "Episode continuity prop; no artwork found."},
+    {"id": "prop_leather_ledger", "category": "prop", "filename": "", "path": "episodes/ep01/props/", "format": "", "readiness": "missing", "notes": "Episode continuity prop; no artwork found."},
+    {"id": "prop_warehouse_fire_photograph", "category": "prop", "filename": "", "path": "episodes/ep01/props/", "format": "", "readiness": "missing", "notes": "Document reveal prop; no artwork found."},
+    {"id": "prop_folded_document", "category": "prop", "filename": "", "path": "episodes/ep01/props/", "format": "", "readiness": "missing", "notes": "Document reveal prop; no artwork found."},
+    {"id": "prop_torn_ledger_page", "category": "prop", "filename": "", "path": "episodes/ep01/props/", "format": "", "readiness": "missing", "notes": "Document reveal prop; no artwork found."},
+    {"id": "background_village_sunset", "category": "background", "filename": "village_sunset.png", "path": "workspace/assets/images/village_sunset.png", "format": "PNG", "width": 1672, "height": 941, "has_transparency": false, "readiness": "reference", "notes": "Existing opaque raster image. Not a match for an Episode 1 location; unassigned."},
+    {"id": "render_chapter_2", "category": "render", "filename": "chapter_2_5f4a1060403d47e5b75501580f6452da.mp4", "path": "workspace/renders/chapter_2_5f4a1060403d47e5b75501580f6452da.mp4", "format": "MP4", "readiness": "rendered", "notes": "Existing workspace render; not identified as Episode 1."},
+    {"id": "render_first_test", "category": "render", "filename": "first_test.mp4", "path": "workspace/renders/first_test.mp4", "format": "MP4", "readiness": "rendered", "notes": "Existing workspace render; not identified as Episode 1."},
+    {"id": "render_village_cinematic", "category": "render", "filename": "village_cinematic.mp4", "path": "workspace/renders/village_cinematic.mp4", "format": "MP4", "readiness": "rendered", "notes": "Existing workspace render; not identified as Episode 1."}
+  ],
+  "scenes": [
+    {
+      "id": "scene_1_the_last_entry", "order": 1, "title": "THE LAST ENTRY", "description": "Night. Richard writes in his leather ledger in his private study.",
+      "action": ["Richard clutches his chest.", "A brass key falls onto the ledger.", "Richard collapses."], "duration_seconds": 19,
+      "location_id": "private_study", "background_asset_id": "background_private_study", "character_ids": ["richard_hayes"],
+      "dialogue": [
+        {"speaker_id": "richard_hayes", "text": "Ethan must never find out what happened that night...", "start_seconds": 4, "end_seconds": 8, "delivery": "whisper"},
+        {"speaker_id": "richard_hayes", "text": "No... not yet. He hasn't seen...", "start_seconds": 13, "end_seconds": 17, "delivery": "whisper"}
+      ],
+      "voice_direction": "Richard whispers both lines.", "character_positions": {"richard_hayes": {"x": 0.56, "y": 0.62}},
+      "facial_expressions": {"richard_hayes": "strained, then alarmed"},
+      "character_movement": [{"character_id": "richard_hayes", "movement": "writing, clutches chest, collapses", "timing": "through scene"}],
+      "camera": {"framing": "medium close-up", "movement": "slow push-in"}, "prop_ids": ["prop_leather_ledger", "prop_brass_key"],
+      "continuity_notes": ["The brass key falls onto the leather ledger.", "The ledger remains in Richard's private study."],
+      "transition_in": "fade from black", "transition_out": "cut to hospital"
+    },
+    {
+      "id": "scene_2_the_hospital", "order": 2, "title": "THE HOSPITAL", "description": "Richard lies unconscious in a hospital room. Daniel and Victoria are with him; Ethan enters.",
+      "action": ["Richard lies unconscious.", "Ethan enters the hospital room."], "duration_seconds": 19,
+      "location_id": "hospital_room", "background_asset_id": "background_hospital_room", "character_ids": ["richard_hayes", "daniel_hayes", "victoria_hayes", "ethan_hayes"],
+      "dialogue": [
+        {"speaker_id": "daniel_hayes", "text": "The doctors said we should prepare for the worst.", "start_seconds": 2, "end_seconds": 5, "delivery": "quiet, grave"},
+        {"speaker_id": "victoria_hayes", "text": "Your father isn't finished yet.", "start_seconds": 6, "end_seconds": 8, "delivery": "firm"},
+        {"speaker_id": "ethan_hayes", "text": "What happened to him?", "start_seconds": 10, "end_seconds": 12, "delivery": "urgent"},
+        {"speaker_id": "victoria_hayes", "text": "He was working on something. Something he should have left buried.", "start_seconds": 13, "end_seconds": 18, "delivery": "guarded"}
+      ],
+      "voice_direction": "Keep the exchange restrained and tense.",
+      "character_positions": {"richard_hayes": {"x": 0.55, "y": 0.62}, "daniel_hayes": {"x": 0.3, "y": 0.55}, "victoria_hayes": {"x": 0.72, "y": 0.55}, "ethan_hayes": {"x": 0.88, "y": 0.6}},
+      "facial_expressions": {"richard_hayes": "unconscious", "daniel_hayes": "grave", "victoria_hayes": "resolute", "ethan_hayes": "alarmed"},
+      "character_movement": [{"character_id": "ethan_hayes", "movement": "enters", "timing": "before dialogue"}],
+      "camera": {"framing": "medium group shot", "movement": "static with brief push-in on Ethan"}, "prop_ids": [],
+      "continuity_notes": ["The leather ledger remains in the private study.", "The brass key from Scene 1 is not shown in this scene."],
+      "transition_in": "cut", "transition_out": "cut"
+    },
+    {
+      "id": "scene_3_the_warning", "order": 3, "title": "THE WARNING", "description": "Ethan confronts Daniel and Victoria in the living room. Victoria places the brass key on the table.",
+      "action": ["Ethan confronts Daniel and Victoria.", "Victoria places the brass key on the table."], "duration_seconds": 20,
+      "location_id": "living_room", "background_asset_id": "background_living_room", "character_ids": ["ethan_hayes", "daniel_hayes", "victoria_hayes"],
+      "dialogue": [
+        {"speaker_id": "ethan_hayes", "text": "What was Dad writing before he collapsed?", "start_seconds": 2, "end_seconds": 5, "delivery": "demanding"},
+        {"speaker_id": "daniel_hayes", "text": "You need to stop digging into things you don't understand.", "start_seconds": 6, "end_seconds": 10, "delivery": "warning"},
+        {"speaker_id": "ethan_hayes", "text": "Then explain them to me!", "start_seconds": 11, "end_seconds": 13, "delivery": "angry"},
+        {"speaker_id": "victoria_hayes", "text": "If you find what this opens, promise me you won't judge your father until you know everything.", "start_seconds": 15, "end_seconds": 20, "delivery": "serious"}
+      ],
+      "voice_direction": "Escalating confrontation; Victoria ends with a controlled warning.",
+      "character_positions": {"ethan_hayes": {"x": 0.28, "y": 0.6}, "daniel_hayes": {"x": 0.68, "y": 0.58}, "victoria_hayes": {"x": 0.8, "y": 0.58}},
+      "facial_expressions": {"ethan_hayes": "angry", "daniel_hayes": "defensive", "victoria_hayes": "grave"},
+      "character_movement": [{"character_id": "victoria_hayes", "movement": "places key on table", "timing": "before final line"}],
+      "camera": {"framing": "medium three-shot with key insert", "movement": "slow push-in on key"}, "prop_ids": ["prop_brass_key"],
+      "continuity_notes": ["This is the same brass key that fell onto Richard's ledger in Scene 1.", "Ethan takes the key from the table before entering the study in Scene 4."],
+      "transition_in": "cut", "transition_out": "cut to private study"
+    },
+    {
+      "id": "scene_4_the_unfinished_line", "order": 4, "title": "THE UNFINISHED LINE", "description": "Ethan enters Richard's study alone, opens a locked drawer with the brass key and finds the fire photograph, folded document and torn ledger page.",
+      "action": ["Ethan enters Richard's study alone.", "He finds a locked drawer and opens it using the brass key.", "Inside are an old warehouse-fire photograph, a folded document and a torn ledger page.", "The page reads: NOVEMBER 17, 2011 — THE NIGHT EVERYTHING CHANGED.", "Below it: THE BOY WAS NEVER SUPPOSED TO BE THERE.", "Cut to black."], "duration_seconds": 20,
+      "location_id": "private_study", "background_asset_id": "background_private_study", "character_ids": ["ethan_hayes"],
+      "dialogue": [{"speaker_id": "ethan_hayes", "text": "What did you do, Dad?", "start_seconds": 14, "end_seconds": 17, "delivery": "whisper"}],
+      "voice_direction": "Ethan whispers the line.", "character_positions": {"ethan_hayes": {"x": 0.5, "y": 0.62}},
+      "facial_expressions": {"ethan_hayes": "shocked"},
+      "character_movement": [{"character_id": "ethan_hayes", "movement": "enters alone, unlocks drawer, reads page", "timing": "through scene"}],
+      "camera": {"framing": "over-shoulder reveal to close-up of torn page", "movement": "slow push-in; cut to black"},
+      "prop_ids": ["prop_brass_key", "prop_leather_ledger", "prop_warehouse_fire_photograph", "prop_folded_document", "prop_torn_ledger_page"],
+      "continuity_notes": ["Ethan uses the same brass key Victoria placed on the table in Scene 3.", "The torn ledger page connects to Richard's leather ledger from Scene 1."],
+      "transition_in": "cut", "transition_out": "cut to black", "closing_text": "THE LAST LEDGER — EPISODE 2 COMING SOON."
+    }
+  ],
+  "rendering": {"width": 1080, "height": 1920, "fps": 24, "format": "mp4", "codec": "h264"}
+}

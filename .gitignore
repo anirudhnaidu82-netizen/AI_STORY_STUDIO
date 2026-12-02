@@ -1,5 +1,7 @@
 # Python environments and caches
 backend/.venv/
+backend/.venv-py314/
+backend/.pytest-run-temp/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -7,6 +9,8 @@ __pycache__/
 # Node dependencies and build output
 frontend/node_modules/
 frontend/dist/
+test-results/
+playwright-report/
 
 # User projects and generated media
 workspace/
@@ -17,3 +21,6 @@ output/
 .env.*
 !.env.example
 .vscode/
+*.log
+node_modules/
+episodes/ep01/renders/*placeholder*.mp4

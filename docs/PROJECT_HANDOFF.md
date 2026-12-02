@@ -2,281 +2,123 @@
 
 Snapshot date: 2026-11-29
 
-## Project Overview
+## Project status
 
-AI Story Studio is a local-first workspace for planning and producing cinematic stories. The current application supports local project and chapter management. It does not currently call AI providers or generate images, audio, or video.
+AI Story Studio is a local-first story planning application for cinematic 2D animated Telugu stories, with an intended episode length of about five minutes. The completed application work covers project and chapter management plus the Phase 2.2 Story Outline Studio: project characters, chapter outline beats and ordered scenes.
 
-Project requirements from `.github/instructions/ai-story-studio.instructions.md`:
+The app does **not** currently provide screenplay editing, AI story generation, image generation, animation, voice/audio generation or video rendering/export. Current outline, character and scene information is manually authored.
 
-- Prefer free and open-source components.
-- No mandatory paid APIs, subscriptions, credits, or cloud services.
-- Prefer local processing and check model licences and hardware requirements before adding models.
-- Develop one module at a time, preserve existing work, and test each feature.
+Project constraints: prefer free/open-source components, local processing, and no mandatory paid services or cloud providers. The target development computer is Windows 11, Intel i5-1240P, Intel UHD Graphics, 8 GB RAM (16 GB upgrade planned), and no dedicated NVIDIA GPU.
 
-The development machine described in the project instructions is Windows 11, Intel i5-1240P, Intel UHD Graphics, 8 GB RAM (upgrade to 16 GB planned), and no dedicated NVIDIA GPU. Large local generation workloads are not a Phase 2.1 assumption.
-
-## Current Folder Structure
-
-Generated and user-data directories are shown as locations but are not tracked by Git.
-Transient `.pytest_cache/` and Python `__pycache__/` directories may also exist locally; they are generated and ignored.
+## Current architecture
 
 ```text
-AI_STORY_STUDIO/
-├── .github/
-│   └── instructions/
-│       └── ai-story-studio.instructions.md
-├── backend/
-│   ├── app/
-│   │   ├── api/                 # health, projects, chapters
-│   │   │   ├── chapters.py
-│   │   │   ├── health.py
-│   │   │   └── projects.py
-│   │   ├── core/                # settings and SQLAlchemy session/engine
-│   │   │   ├── config.py
-│   │   │   └── database.py
-│   │   ├── models/              # Project and Chapter
-│   │   │   ├── chapter.py
-│   │   │   └── project.py
-│   │   ├── schemas/             # Pydantic request/response models
-│   │   │   ├── chapter.py
-│   │   │   └── project.py
-│   │   ├── services/            # project and chapter operations
-│   │   │   ├── chapter_service.py
-│   │   │   └── project_service.py
-│   │   ├── __init__.py
-│   │   └── main.py              # FastAPI app and router registration
-│   ├── tests/
-│   │   ├── conftest.py          # temporary SQLite database for pytest
-│   │   └── test_api.py
-│   ├── .venv/                   # local, ignored Python environment
-│   ├── pytest.ini
-│   └── requirements.txt
-├── docs/
-│   ├── DEVELOPMENT_HISTORY.md
-│   ├── NEXT_STEPS.md
-│   ├── PHASE_1.md
-│   └── PROJECT_HANDOFF.md
-├── frontend/
-│   ├── .gitignore
-│   ├── .oxlintrc.json
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── README.md
-│   ├── public/
-│   │   ├── favicon.svg
-│   │   └── icons.svg
-│   ├── src/
-│   │   ├── components/          # shared UI (BackendStatus)
-│   │   │   └── BackendStatus.tsx
-│   │   ├── features/
-│   │   │   ├── chapters/        # chapter workspace and dialog
-│   │   │   │   ├── ChapterDialog.tsx
-│   │   │   │   └── ChapterWorkspace.tsx
-│   │   │   ├── projects/        # sidebar, dialog, legacy ProjectsPanel
-│   │   │   │   ├── ProjectDialog.tsx
-│   │   │   │   ├── ProjectSidebar.tsx
-│   │   │   │   └── ProjectsPanel.tsx
-│   │   │   └── StoryDashboard.tsx
-│   │   ├── services/             # typed API client
-│   │   │   └── api.ts
-│   │   ├── pages/                 # reserved; currently empty
-│   │   ├── styles/                # reserved; currently empty
-│   │   ├── assets/
-│   │   │   ├── hero.png
-│   │   │   ├── react.svg
-│   │   │   └── vite.svg
-│   │   ├── App.css
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── tests/                    # Node built-in API client tests
-│   │   └── api.test.mjs
-│   ├── node_modules/             # local, ignored npm dependencies
-│   ├── dist/                     # generated, ignored production build
-│   ├── tsconfig.app.json
-│   ├── tsconfig.json
-│   ├── tsconfig.node.json
-│   └── vite.config.ts
-├── modules/                      # reserved for future domain modules; currently empty
-├── output/                       # generated media; ignored by Git
-│   └── .gitkeep
-├── scripts/
-│   ├── start-backend.ps1
-│   └── start-frontend.ps1
-├── tests/                        # reserved root test directory; currently empty
-├── workspace/                    # user data; ignored by Git
-│   ├── .gitkeep
-│   └── ai_story_studio.db
-├── .gitignore
-└── README.md
+React + TypeScript + Vite
+        │ /api proxy
+        ▼
+FastAPI → Pydantic schemas → service functions → SQLAlchemy → SQLite
 ```
 
-`frontend/src/features/projects/ProjectsPanel.tsx` is the earlier standalone project-list component from frontend/backend integration. The active Phase 2.1 experience is `StoryDashboard.tsx` with `ProjectSidebar.tsx`, `ProjectDialog.tsx`, `ChapterWorkspace.tsx`, and `ChapterDialog.tsx`.
+### Backend
 
-## Technology and Installed Versions
+- `backend/app/main.py` registers API routers and imports all SQLAlchemy models before calling `Base.metadata.create_all()`.
+- `backend/app/core/config.py` resolves the local workspace database and supports the `AI_STORY_STUDIO_` environment prefix.
+- `backend/app/core/database.py` provides the SQLite engine and request-scoped sessions; SQLite foreign-key enforcement is enabled on connections.
+- `backend/app/models/` contains Project, Chapter, Character, OutlineBeat and Scene, plus the scene-character join table.
+- `backend/app/schemas/` contains Pydantic request/response and ordering shapes.
+- `backend/app/services/` validates resource ownership and performs persistence and ordering operations.
+- `backend/app/api/` defines FastAPI endpoints.
 
-The active backend virtual environment uses Python 3.12.10. Python 3.14.0 remains installed separately and was not replaced. Node.js and npm versions are from the development machine at handoff.
+### Frontend
 
-| Component | Installed version | Role |
-|---|---:|---|
-| Python | 3.12.10 | Backend virtual environment |
-| Python (separate install) | 3.14.0 | Preserved system installation |
-| Node.js | 24.19.0 | Frontend runtime and test runner |
-| npm | 11.17.0 | Frontend package manager |
-| FastAPI | 0.115.12 | HTTP API |
-| Uvicorn | 0.34.2 | Local ASGI server |
-| SQLAlchemy | 2.0.41 | SQLite ORM |
-| Pydantic | 2.14.4 | API data validation and serialization |
-| pydantic-settings | 2.9.1 | Environment-based configuration |
-| pytest | 8.3.5 | Backend tests |
-| HTTPX | 0.28.1 | FastAPI TestClient transport |
-| React | 19.3.1 | Frontend UI |
-| React DOM | 19.3.1 | Browser mounting |
-| TypeScript | 7.0.2 | Frontend type checking |
-| Vite | 8.4.0 | Development server and production bundler |
-| @vitejs/plugin-react | 6.3.0 | Vite React integration |
-| Oxlint | 1.95.0 | Frontend lint |
-| @types/node | 26.6.11 | Node type definitions |
-| @types/react | 19.3.3 | React type definitions |
-| @types/react-dom | 19.3.0 | React DOM type definitions |
+- `frontend/src/App.tsx` checks backend health and mounts the dashboard.
+- `frontend/src/features/StoryDashboard.tsx` coordinates project navigation, chapter editing and workspace selection.
+- Project pages show episodes and the project character library. Each episode opens a workspace with Outline, Scenes and Characters tabs.
+- `frontend/src/services/api.ts` provides typed calls and readable error messages for FastAPI validation/resource errors.
+- Vite proxies `/api` to `http://127.0.0.1:8000` during development.
+- Frontend dependencies remain React and React DOM; there is no router, state library, UI kit or component-test framework.
 
-SQLite is accessed through Python's built-in `sqlite3` driver via SQLAlchemy. There is no separate database server.
+## Data model
 
-## Backend Architecture
+The local database is `workspace/ai_story_studio.db`. Existing Project and Chapter table definitions and records are preserved.
 
-- `backend/app/main.py` creates the FastAPI application, registers CORS for the local Vite origin, imports the models, registers routers, and creates mapped tables with SQLAlchemy metadata at startup and for test-client imports.
-- `backend/app/core/config.py` resolves the project root and workspace path. Settings use the `AI_STORY_STUDIO_` environment prefix.
-- `backend/app/core/database.py` creates the SQLAlchemy engine and session factory. Request-scoped sessions are yielded by `get_db()` and closed after each request.
-- `backend/app/models/` defines persisted SQLAlchemy entities.
-- `backend/app/schemas/` defines validated Pydantic request/response shapes.
-- `backend/app/services/` owns project/chapter lookup and persistence logic.
-- `backend/app/api/` maps HTTP routes to services.
-
-Pytest sets `AI_STORY_STUDIO_DATABASE_URL` in `backend/tests/conftest.py` before application imports. Tests use a temporary SQLite file, dispose the test engine, and remove only that temporary directory at the end of pytest. They do not use the application database.
-
-## Frontend Architecture
-
-- `frontend/src/main.tsx` mounts React in Strict Mode.
-- `frontend/src/App.tsx` checks backend health and hands connection state to the dashboard.
-- `frontend/src/features/StoryDashboard.tsx` coordinates project and chapter data and UI actions.
-- Project and chapter dialogs are reusable form components; the sidebar and chapter workspace are separate presentation components.
-- `frontend/src/services/api.ts` contains typed interfaces and a shared `fetch` helper for the FastAPI contract, including readable backend/validation errors.
-- Vite proxies `/api` requests to `http://127.0.0.1:8000` during development.
-- No frontend dependency for a state store, router, UI kit, or API client is currently installed.
-
-## Database and Current Records
-
-The application database path is:
-
-```text
-workspace/ai_story_studio.db
-```
-
-The `workspace/` directory is excluded from Git. The database is local user data; do not replace it or run tests against it.
-
-### Schema
-
-`projects`:
-
-| Column | Type/meaning |
+| Entity | Ownership and purpose |
 |---|---|
-| `id` | Integer primary key, indexed |
-| `name` | Required string, maximum 200 characters at API validation |
-| `description` | Text, default empty; maximum 5,000 characters at API validation |
-| `created_at` | `DateTime`; default is generated with `datetime.now(timezone.utc)` |
-| `updated_at` | `DateTime`; UTC default and update timestamp |
+| Project | Story or series; owns chapters and reusable characters. |
+| Chapter | Episode under a project; retains its existing title, notes/content and sequence. |
+| Character | Project-level profile; may be assigned to scenes in any chapter in that project. |
+| OutlineBeat | Ordered story moment belonging to a chapter. |
+| Scene | Ordered scene belonging to a chapter; can reference a beat in the same chapter and characters in the same project. |
+| scene_characters | Many-to-many association between scenes and project characters. |
 
-`chapters`:
+New relationships use foreign keys. SQLite triggers additionally reject a scene-beat link across chapters and a scene-character assignment across projects. API services also validate these relationships. Deleting a character assigned to a scene returns HTTP 409; deleting a scene removes its assignments but keeps the reusable character profile.
 
-| Column | Type/meaning |
-|---|---|
-| `id` | Integer primary key, indexed |
-| `project_id` | Required indexed foreign key to `projects.id`, declared with `ON DELETE CASCADE` |
-| `title` | Required string, maximum 200 characters; blank-only titles are rejected |
-| `content` | Text, default empty; maximum 100,000 characters at API validation |
-| `position` | Integer order within its project; new chapters are appended after the current maximum |
-| `created_at` | `DateTime`; default is generated with `datetime.now(timezone.utc)` |
-| `updated_at` | `DateTime`; UTC default and update timestamp |
+Scene and beat duration estimates are optional nonnegative integer seconds. The scene workspace displays their total against a 5:00 planning guide; the app does not force an exact runtime.
 
-SQLite's SQLAlchemy `DateTime` columns are declared without `timezone=True`; values read back from SQLite may therefore be naïve datetimes even though the Python defaults are UTC-aware.
+Startup uses SQLAlchemy `create_all()` to create missing tables. It does not migrate changed columns in existing tables. There is no Alembic migration history; plan a migration approach before non-additive schema changes.
 
-There is no Alembic migration history yet. SQLAlchemy `create_all()` creates missing tables; it is not a general schema migration tool. Plan a migration approach before non-additive schema changes.
+## API routes
 
-### Database Record Snapshot (2026-11-29)
+All application routes are under `/api`.
 
-The live API returned seven projects:
-
-| ID | Name |
-|---:|---|
-| 1-4 | `Test Story` (four records from early pre-isolation test runs) |
-| 5 | `Frontend Integration Check 20261129` |
-| 6 | `My First AI Story` |
-| 7 | `Phase 2.1 Workspace Check - Updated` |
-
-Project 7 has one chapter at this snapshot: ID 1, `The Lantern at Dusk - Revised`, position 1. It contains the note created during live UI verification. A separate temporary chapter used to verify deletion was removed through the UI. These are a dated snapshot; query the database for current records before relying on them.
-
-## API Routes
-
-All routes are served by FastAPI at `http://127.0.0.1:8000`.
-
-| Method | Route | Behavior |
+| Method | Route | Result |
 |---|---|---|
-| `GET` | `/api/health` | Returns service health (`status`, `service`) |
-| `GET` | `/api/projects` | Lists projects ordered by most recently updated |
-| `POST` | `/api/projects` | Creates project from `name`, optional `description`; returns 201 |
-| `GET` | `/api/projects/{project_id}` | Opens a project; 404 if missing |
-| `PUT` | `/api/projects/{project_id}` | Updates project `name` and `description`; 404 if missing |
-| `GET` | `/api/projects/{project_id}/chapters` | Lists chapters ordered by position; 404 if project missing |
-| `POST` | `/api/projects/{project_id}/chapters` | Adds a chapter from `title`, optional `content`; returns 201 |
-| `PUT` | `/api/projects/{project_id}/chapters/{chapter_id}` | Updates chapter title/content, scoped to the project |
-| `DELETE` | `/api/projects/{project_id}/chapters/{chapter_id}` | Deletes a project-scoped chapter; returns 204 |
+| GET | `/health` | Backend health. |
+| GET/POST | `/projects` | List/create projects. |
+| GET/PUT | `/projects/{project_id}` | Read/update a project. |
+| GET/POST | `/projects/{project_id}/chapters` | List/create project chapters. |
+| PUT/DELETE | `/projects/{project_id}/chapters/{chapter_id}` | Update/delete a project-scoped chapter. |
+| GET/POST | `/projects/{project_id}/characters` | List/create reusable characters. |
+| PUT/DELETE | `/projects/{project_id}/characters/{character_id}` | Update/delete a project-scoped character; deletion is blocked while assigned to scenes. |
+| GET/POST | `/projects/{project_id}/chapters/{chapter_id}/outline-beats` | List/create chapter beats. |
+| PUT/DELETE | `/projects/{project_id}/chapters/{chapter_id}/outline-beats/{beat_id}` | Update/delete a chapter beat. |
+| PATCH | `/projects/{project_id}/chapters/{chapter_id}/outline-beats/order` | Reorder beats with `{ "ordered_ids": [...] }`. |
+| GET/POST | `/projects/{project_id}/chapters/{chapter_id}/scenes` | List/create chapter scenes. |
+| PUT/DELETE | `/projects/{project_id}/chapters/{chapter_id}/scenes/{scene_id}` | Update/delete a chapter scene. |
+| PATCH | `/projects/{project_id}/chapters/{chapter_id}/scenes/order` | Reorder scenes with `{ "ordered_ids": [...] }`. |
 
-Pydantic returns 422 for invalid request data. Missing project/chapter resources return 404. Chapter deletion is available through the route above; project deletion is not currently exposed.
+Scene request/response data includes `outline_beat_id` (nullable), `character_ids`, `estimated_duration_seconds`, `position`, title and summary. Invalid request values or cross-owner links return HTTP 422; missing or out-of-scope resources return HTTP 404. Reorder requests reject duplicates and any list that does not contain every item in the chapter exactly once. A blocked character deletion returns HTTP 409.
 
-## Launch and Development Commands
+## Tests and verification
 
-Run commands from the repository root in PowerShell.
+Backend tests run with Python 3.12 from `backend/.venv`. `backend/tests/conftest.py` sets `AI_STORY_STUDIO_DATABASE_URL` to a temporary SQLite file before the app imports; the suite does not use the real workspace DB.
 
-Backend:
+Latest Phase 2.2D verification:
+
+- Backend pytest: 14 passed; one existing Starlette/AnyIO `BlockingPortal` deprecation warning.
+- Frontend Node API tests: 7 passed.
+- Oxlint: passed without warnings.
+- TypeScript production build and Vite build: passed.
+- Workspace database was queried read-only before and after tests: the Project/Chapter row snapshot hash matched; 7 projects (IDs 1–7) and 1 chapter remained.
+- Local read-only smoke checks returned backend health `ok`, confirmed the character and reorder routes in OpenAPI, and received HTTP 200 from the frontend dev server.
+- Interactive browser UI verification was not available because the computer-use browser connection could not be established. Browser refresh persistence therefore remains unverified in this handoff.
+
+## Run locally
+
+From the repository root, in separate PowerShell windows:
 
 ```powershell
 .\scripts\start-backend.ps1
-```
-
-The script starts Uvicorn with reload at `http://127.0.0.1:8000`.
-
-Frontend (in another terminal):
-
-```powershell
 .\scripts\start-frontend.ps1
 ```
 
-Open `http://localhost:5173`. Vite forwards `/api` to the backend.
-
-Backend tests:
+Open `http://localhost:5173`. For tests/build/lint:
 
 ```powershell
 Set-Location backend
-.\.venv\Scripts\python.exe -m pytest -v
+.\.venv-py314\Scripts\python.exe -m pytest -v
+
+Set-Location ..\frontend
+npm.cmd test
+npm.cmd run lint
+npm.cmd run build
 ```
 
-Frontend tests, build, and lint:
+Use `npm.cmd` if the PowerShell execution policy blocks the `npm.ps1` shim.
 
-```powershell
-Set-Location frontend
-npm test
-npm run build
-npm run lint
-```
-
-At the last Phase 2.1 verification, backend tests reported 5 passed (with one third-party Starlette deprecation warning), frontend API tests reported 4 passed, the build passed, lint passed, and editor diagnostics reported no errors.
-
-## Git and Data Safety
+## Git and data safety
 
 - Branch: `main`.
-- Phase 1 checkpoint: `63eef83fe42f4d226d60c8387306608cad953440` (`Complete Phase 1 application foundation and frontend integration`).
-- Phase 2.1 changes and the handoff documentation are working-tree changes and are not part of that Phase 1 commit.
-- No commit or push was requested for Phase 2.1 or these docs.
-- Root `.gitignore` excludes `backend/.venv/`, Python caches, pytest cache, `workspace/`, `output/`, environment files, and VS Code settings. The frontend ignore file excludes `node_modules/` and build output.
-- Before future commits, review `git status --short --branch` and `git diff`/`git diff --cached`.
+- Latest committed checkpoint: `3a2326a` — Phase 2.1 project and chapter management.
+- Phase 2.2A–2.2D work is present in the working tree and has not been committed or pushed.
+- `workspace/` and `output/` are excluded from Git. Treat the SQLite database and generated/user files as user data; do not reset or replace them.

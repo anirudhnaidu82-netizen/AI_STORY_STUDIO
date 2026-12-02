@@ -10,6 +10,8 @@ interface ChapterWorkspaceProps {
   onCreateChapter: () => void
   onEditChapter: (chapter: ChapterResponse) => void
   onDeleteChapter: (chapter: ChapterResponse) => void
+  onOpenStudio: (chapter: ChapterResponse) => void
+  onManageCharacters: () => void
   onBack: () => void
 }
 
@@ -23,6 +25,8 @@ function ChapterWorkspace({
   onCreateChapter,
   onEditChapter,
   onDeleteChapter,
+  onOpenStudio,
+  onManageCharacters,
   onBack,
 }: ChapterWorkspaceProps) {
   return (
@@ -36,7 +40,10 @@ function ChapterWorkspace({
           <h1 id="active-project-title">{project.name}</h1>
           <p className="project-description">{project.description || 'No project description yet.'}</p>
         </div>
-        <button className="quiet-button" type="button" onClick={onEditProject}>Edit project</button>
+        <div className="project-heading-actions">
+          <button className="quiet-button" type="button" onClick={onManageCharacters}>Characters</button>
+          <button className="quiet-button" type="button" onClick={onEditProject}>Edit project</button>
+        </div>
       </div>
 
       <div className="chapter-section-heading">
@@ -68,6 +75,7 @@ function ChapterWorkspace({
               </div>
               <time dateTime={chapter.updated_at}>{new Date(chapter.updated_at).toLocaleDateString()}</time>
               <div className="chapter-actions">
+                <button className="gold-button" type="button" onClick={() => onOpenStudio(chapter)}>Open studio</button>
                 <button className="quiet-button" type="button" onClick={() => onEditChapter(chapter)}>Edit</button>
                 <button
                   className="danger-button"

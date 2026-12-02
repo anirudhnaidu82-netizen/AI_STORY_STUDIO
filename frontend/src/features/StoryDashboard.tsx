@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import ChapterDialog from './chapters/ChapterDialog'
 import ChapterWorkspace from './chapters/ChapterWorkspace'
+import EpisodeStudio from './chapters/EpisodeStudio'
+import CharacterWorkspace from './characters/CharacterWorkspace'
 import ProjectDialog from './projects/ProjectDialog'
 import ProjectSidebar from './projects/ProjectSidebar'
+import EpisodeProductionWorkspace from './production/EpisodeProductionWorkspace'
 import {
   api,
   type ChapterCreate,
@@ -27,6 +30,9 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
   const [selectedProject, setSelectedProject] = useState<ProjectResponse | null>(null)
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null)
   const [chapters, setChapters] = useState<ChapterResponse[]>([])
+  const [activeChapter, setActiveChapter] = useState<ChapterResponse | null>(null)
+  const [showCharacterLibrary, setShowCharacterLibrary] = useState(false)
+  const [showProductionWorkspace, setShowProductionWorkspace] = useState(false)
   const [isOpeningProject, setIsOpeningProject] = useState(false)
   const [chapterError, setChapterError] = useState('')
   const [isProjectDialogOpen, setIsProjectDialogOpen] = useState(false)
@@ -61,6 +67,8 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
   async function openProject(projectId: number) {
     setSelectedProjectId(projectId)
     setSelectedProject(null)
+    setActiveChapter(null)
+    setShowCharacterLibrary(false)
     setChapters([])
     setChapterError('')
     setIsOpeningProject(true)
@@ -110,7 +118,11 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
       if (selectedProjectId === project.id || !editingProject) {
         setSelectedProject(project)
         setSelectedProjectId(project.id)
-        if (!editingProject) setChapters([])
+        if (!editingProject) {
+          setChapters([])
+          setActiveChapter(null)
+          setShowCharacterLibrary(false)
+        }
       }
       setIsProjectDialogOpen(false)
       setEditingProject(undefined)
@@ -177,6 +189,8 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
   function returnToLibrary() {
     setSelectedProject(null)
     setSelectedProjectId(null)
+    setActiveChapter(null)
+    setShowCharacterLibrary(false)
     setChapters([])
     setChapterError('')
   }
@@ -202,17 +216,21 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
             <p className="workspace-kicker">STORY DEVELOPMENT</p>
             <p className="dashboard-breadcrumb">{selectedProject?.name ?? 'Your story archive'}</p>
           </div>
+          <button className="quiet-button" type="button" onClick={() => setShowProductionWorkspace((value) => !value)}>
+            {showProductionWorkspace ? 'Story archive' : 'Episode production'}
+          </button>
         </header>
 
-        {isOpeningProject && <p className="workspace-state" role="status">Opening project...</p>}
-        {!selectedProject && !isOpeningProject && selectedProjectId !== null && (
+        {showProductionWorkspace ? <EpisodeProductionWorkspace onBack={() => setShowProductionWorkspace(false)} /> : null}
+        {!showProductionWorkspace && isOpeningProject && <p className="workspace-state" role="status">Opening project...</p>}
+        {!showProductionWorkspace && !selectedProject && !isOpeningProject && selectedProjectId !== null && (
           <section className="workspace-load-error" role="alert">
             <h1>Project could not be opened</h1>
             <p>{chapterError}</p>
             <button className="quiet-button" type="button" onClick={() => void openProject(selectedProjectId)}>Try again</button>
           </section>
         )}
-        {!selectedProject && !isOpeningProject && selectedProjectId === null && (
+        {!showProductionWorkspace && !selectedProject && !isOpeningProject && selectedProjectId === null && (
           <section className="dashboard-welcome">
             <p className="workspace-kicker">A QUIET PLACE TO BEGIN</p>
             <h1>Every story<br />starts somewhere.</h1>
@@ -226,19 +244,34 @@ function StoryDashboard({ connectionState, connectionMessage }: StoryDashboardPr
             <button className="gold-button" type="button" onClick={showCreateProject}>＋ Create a story project</button>
           </section>
         )}
-        {selectedProject && !isOpeningProject && (
-          <ChapterWorkspace
-            project={selectedProject}
-            chapters={chapters}
-            isLoading={false}
-            error={chapterError}
-            deletingChapterId={deletingChapterId}
-            onEditProject={() => showEditProject(selectedProject)}
-            onCreateChapter={showCreateChapter}
-            onEditChapter={showEditChapter}
-            onDeleteChapter={removeChapter}
-            onBack={returnToLibrary}
-          />
+        {!showProductionWorkspace && selectedProject && !isOpeningProject && (
+          activeChapter ? (
+            <EpisodeStudio
+              project={selectedProject}
+              chapter={activeChapter}
+              onBack={() => setActiveChapter(null)}
+            />
+          ) : showCharacterLibrary ? (
+            <CharacterWorkspace
+              project={selectedProject}
+              onBack={() => setShowCharacterLibrary(false)}
+            />
+          ) : (
+            <ChapterWorkspace
+              project={selectedProject}
+              chapters={chapters}
+              isLoading={false}
+              error={chapterError}
+              deletingChapterId={deletingChapterId}
+              onEditProject={() => showEditProject(selectedProject)}
+              onCreateChapter={showCreateChapter}
+              onEditChapter={showEditChapter}
+              onDeleteChapter={removeChapter}
+              onOpenStudio={setActiveChapter}
+              onManageCharacters={() => setShowCharacterLibrary(true)}
+              onBack={returnToLibrary}
+            />
+          )
         )}
       </main>
 

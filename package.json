@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  },
+  "scripts": {
+    "test:e2e": "node e2e/run.mjs",
+    "test:e2e:headed": "node e2e/run.mjs --headed",
+    "test:e2e:report": "playwright show-report test-results/html-report"
+  }
+}
