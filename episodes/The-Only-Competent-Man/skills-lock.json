@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "hyperframes": {
+      "commit": "583a35eed9751fa82a1eca92ebe07e958f24bced",
+      "computedHash": "f49e5cd6cfa7f154fe5917bc67c0634f8dd72a0a6a3eccc97fbfafb4b6234a6b",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

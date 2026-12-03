@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #7bc8d7; font-family: Montserrat, Inter, sans-serif; }
+    .world { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 52%; }
+    .sky { position:absolute; inset:0; background:linear-gradient(#76c8d4 0 50%,#a9d87e 50% 100%); }
+    .sun { position:absolute; width:210px;height:210px;left:700px;top:320px;border-radius:50%;background:#ffd76a; }
+    .hill-back { position:absolute;left:-80px;top:690px;width:1250px;height:760px;border-radius:48% 52% 0 0;background:#6fba72;transform:rotate(-7deg); }
+    .hill-front { position:absolute;left:-100px;top:1000px;width:1290px;height:840px;border-radius:46% 54% 0 0;background:#367f53;transform:rotate(5deg); }
+    .cloud { position:absolute;width:300px;height:94px;background:#fff5d9;border-radius:80px;opacity:.88; }
+    .cloud:before,.cloud:after { content:"";position:absolute;background:inherit;border-radius:50%; }
+    .cloud:before { width:110px;height:110px;left:38px;top:-42px; }
+    .cloud:after { width:145px;height:145px;right:36px;top:-58px; }
+    .cloud.one{left:90px;top:540px}.cloud.two{left:700px;top:610px;transform:scale(.72)}
+    .title-top { position:absolute;left:88px;right:88px;top:340px;text-align:center;color:#24352d;font-size:60px;line-height:1.08;font-weight:900;letter-spacing:-2px;text-shadow:0 5px 0 #fff2d6; }
+    .title-top .accent { color:#b14036; }
+    .portal { position:absolute;left:335px;top:515px;width:410px;height:440px;border:24px solid #f3a64e;border-radius:50%;background:#385e86;box-shadow:inset 0 0 0 18px #ffd974,0 14px 0 #9d6037;transform:rotate(-7deg); }
+    .portal:before { content:"";position:absolute;inset:48px 70px;border-radius:50%;background:radial-gradient(ellipse,#a6dce0 0,#a8c9bb 45%,#4a7190 77%); }
+    .hero-svg { position:absolute;left:275px;top:800px;width:430px;height:660px;transform-origin:50% 90%; }
+    .mayor-svg { position:absolute;left:640px;top:860px;width:280px;height:500px;transform-origin:50% 90%; }
+    .villager-a { position:absolute;left:55px;top:1015px;width:235px;height:390px;transform-origin:50% 90%; }
+    .villager-b { position:absolute;right:20px;top:1035px;width:230px;height:365px;transform-origin:50% 90%; }
+    .dragon-svg { position:absolute;left:155px;top:635px;width:760px;height:510px;transform-origin:50% 85%; }
+    .bell { position:absolute;left:80px;top:830px;width:220px;height:250px;transform-origin:50% 10%; }
+    .bell-sign { position:absolute;left:135px;top:930px;width:190px;height:100px;background:#fff2d6;border:8px solid #d94e42;border-radius:8px;color:#ad382e;text-align:center;font-size:29px;line-height:1.1;font-weight:900;padding-top:10px;box-shadow:0 9px 0 #a6593e;z-index:5; }
+    .caption { position:absolute;inset:0;pointer-events:none;z-index:3; }
+    .caption-pill { position:absolute;left:120px;right:300px;top:1080px;min-height:104px;display:flex;align-items:center;justify-content:center;padding:20px 28px;background:#fff2d6;border:5px solid #24352d;border-radius:22px;color:#24352d;text-align:center;font-size:34px;line-height:1.18;font-weight:800;box-shadow:0 9px 0 rgba(36,53,45,.28);opacity:0; }
+    #ep-caption-11 .caption-pill { top:1400px; }
+    .end-card { position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f8cb63;color:#24352d;text-align:center;opacity:0; }
+    .end-card h2 { max-width:850px;font-size:68px;line-height:.98;font-weight:900;letter-spacing:-2px; }
+    .end-card p { margin-top:28px;font-size:28px;font-weight:700; }
+    .mini-dragon { position:absolute;left:437px;top:480px;width:210px;height:165px; }
+  </style>
+  <div id="root" data-composition-id="episode1" data-width="1080" data-height="1920">
+    <div class="world" id="ep-world" data-layout-allow-overflow aria-label="Bright fantasy village and sleeping dragon">
+      <div class="sky"></div><div class="sun"></div><div class="hill-back" data-layout-allow-overflow></div><div class="hill-front" data-layout-allow-overflow></div>
+      <div class="cloud one"></div><div class="cloud two"></div>
+      <div id="ep-dragon" class="dragon-svg clip" data-start="0" data-duration="35">
+        <svg viewBox="0 0 760 510" width="100%" height="100%" aria-label="Sleeping green dragon">
+          <path d="M105 360 Q80 178 230 148 Q300 67 440 134 Q578 162 632 286 Q684 400 535 431 L210 430Z" fill="#2c8459" stroke="#24352d" stroke-width="13"/>
+          <path d="M243 158 L203 58 L307 122 M442 143 L507 49 L516 173" fill="#f6c45e" stroke="#24352d" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M242 350 Q374 280 540 347 Q520 427 389 440 Q279 426 242 350" fill="#f5a650" stroke="#24352d" stroke-width="10"/>
+          <path d="M230 240 Q290 215 341 239" fill="none" stroke="#24352d" stroke-width="13" stroke-linecap="round"/>
+          <path d="M428 235 Q480 209 528 231" fill="none" stroke="#24352d" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="330" cy="279" rx="12" ry="8" fill="#24352d"/><ellipse cx="493" cy="272" rx="12" ry="8" fill="#24352d"/>
+          <path id="ep-dragon-mouth" d="M408 324 Q437 348 469 322" fill="none" stroke="#24352d" stroke-width="8" stroke-linecap="round"/>
+          <path id="ep-dragon-eye" d="M279 236 Q312 208 345 237 Q315 258 279 236" fill="#fff2d6" stroke="#24352d" stroke-width="7" opacity="0"/>
+          <ellipse id="ep-dragon-pupil" cx="314" cy="235" rx="8" ry="15" fill="#24352d" opacity="0"/>
+          <path d="M610 329 Q717 311 720 393 Q686 421 627 396" fill="none" stroke="#24352d" stroke-width="17" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="portal" id="ep-portal"></div>
+      <div class="title-top" id="ep-hook">THEY'RE RINGING<br/><span class="accent">THE BELL?</span></div>
+      <div id="ep-bell" class="bell clip" data-start="0" data-duration="35">
+        <svg viewBox="0 0 220 250" width="100%" height="100%" aria-label="Large brass bell">
+          <path d="M109 16 Q109 0 127 0 Q145 0 145 19 L145 42" fill="none" stroke="#24352d" stroke-width="14"/>
+          <path d="M70 72 Q78 37 112 35 Q151 33 161 71 L178 194 L45 194Z" fill="#f2ac42" stroke="#24352d" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M32 195 Q108 225 190 195 L184 217 Q111 248 39 217Z" fill="#ce7138" stroke="#24352d" stroke-width="11"/>
+          <path d="M104 63 L119 168" stroke="#ffdc78" stroke-width="10" stroke-linecap="round"/>
+          <path d="M107 221 L107 246 M120 221 L120 245" stroke="#24352d" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="ep-sign" class="bell-sign clip" data-start="0" data-duration="35">DO NOT<br/>RING</div>
+      <svg id="ep-hero" class="hero-svg clip" data-start="0" data-duration="35" viewBox="0 0 430 660" aria-label="Arjun, the practical new arrival">
+        <g id="ep-hero-body">
+          <path d="M138 420 L111 628 L181 628 L210 470 L248 628 L319 628 L292 412Z" fill="#33414b" stroke="#24352d" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M123 618 L193 618 L193 645 L93 645Z M245 618 L318 618 L349 645 L244 645Z" fill="#5a4034" stroke="#24352d" stroke-width="10"/>
+          <path d="M102 211 Q123 177 162 180 L274 187 Q311 195 320 233 L301 421 Q222 459 119 414Z" fill="#168c83" stroke="#24352d" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M177 188 L211 250 L246 192" fill="#fff2d6" stroke="#24352d" stroke-width="8"/>
+          <path d="M202 245 L214 271 L228 244" fill="#df6253" stroke="#24352d" stroke-width="5"/>
+          <path d="M121 237 Q71 247 60 326 L42 378 Q41 402 61 406 L93 337 L137 296" fill="#d89a74" stroke="#24352d" stroke-width="12" stroke-linejoin="round"/>
+          <path id="ep-hero-arm" d="M286 239 Q330 238 341 296 L366 355 Q365 380 347 382 L309 324 L280 293" fill="#d89a74" stroke="#24352d" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M152 109 Q156 42 215 43 Q289 44 286 118 L276 192 Q260 231 218 231 Q169 225 152 179Z" fill="#d99b77" stroke="#24352d" stroke-width="12"/>
+          <path d="M145 111 Q145 49 195 36 Q259 23 293 80 L284 123 Q267 96 244 93 Q211 118 165 111Z" fill="#26312e" stroke="#24352d" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M175 135 Q193 123 206 136 M236 134 Q253 121 270 134" fill="none" stroke="#24352d" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="192" cy="151" rx="7" ry="10" fill="#24352d"/><ellipse cx="253" cy="150" rx="7" ry="10" fill="#24352d"/>
+          <path d="M213 149 L204 173 L218 176" fill="none" stroke="#a76750" stroke-width="5" stroke-linecap="round"/>
+          <path id="ep-hero-mouth" d="M198 193 Q220 207 240 190" fill="none" stroke="#733d36" stroke-width="7" stroke-linecap="round"/>
+          <path d="M114 238 L78 271 L108 310 L145 282 M295 238 L337 267 L311 305 L279 282" fill="#fff2d6" stroke="#24352d" stroke-width="8"/>
+          <rect x="282" y="300" width="28" height="60" rx="9" fill="#d94e42" stroke="#24352d" stroke-width="7" transform="rotate(-16 282 300)"/>
+        </g>
+      </svg>
+      <svg id="ep-mayor" class="mayor-svg clip" data-start="0" data-duration="35" viewBox="0 0 280 500" aria-label="The crown-wearing village mayor">
+        <g id="ep-mayor-body">
+          <path d="M72 300 L60 455 L113 455 L132 346 L159 455 L211 455 L195 300Z" fill="#4d5264" stroke="#24352d" stroke-width="11"/>
+          <path d="M53 276 Q85 235 137 246 Q187 244 218 282 L204 355 Q142 378 69 350Z" fill="#7b52a5" stroke="#24352d" stroke-width="12"/>
+          <path d="M45 92 L64 24 L105 70 L143 11 L179 69 L219 28 L227 110Z" fill="#f3b848" stroke="#24352d" stroke-width="11" stroke-linejoin="round"/>
+          <ellipse cx="140" cy="159" rx="91" ry="82" fill="#dda17b" stroke="#24352d" stroke-width="12"/>
+          <path d="M60 144 Q72 78 139 78 Q211 79 225 144 L211 169 Q186 136 147 145 Q100 127 68 171Z" fill="#61473c" stroke="#24352d" stroke-width="10"/>
+          <circle cx="110" cy="166" r="28" fill="none" stroke="#24352d" stroke-width="8"/><circle cx="176" cy="166" r="28" fill="none" stroke="#24352d" stroke-width="8"/><path d="M138 166 L149 166" stroke="#24352d" stroke-width="8"/>
+          <circle cx="110" cy="166" r="6" fill="#24352d"/><circle cx="176" cy="166" r="6" fill="#24352d"/>
+          <path d="M123 206 Q148 225 176 204" fill="none" stroke="#733d36" stroke-width="8" stroke-linecap="round"/>
+          <path id="ep-mayor-mouth" d="M130 208 Q151 217 170 206" fill="none" stroke="#733d36" stroke-width="8" stroke-linecap="round"/>
+          <path id="ep-mayor-arm" d="M68 285 Q24 254 22 203 L38 183 Q61 224 94 239" fill="#dda17b" stroke="#24352d" stroke-width="11" stroke-linejoin="round"/>
+          <path d="M200 282 Q238 272 246 230 L231 211 Q209 239 181 244" fill="#dda17b" stroke="#24352d" stroke-width="11"/>
+        </g>
+      </svg>
+      <svg id="ep-villagers" class="villager-a clip" data-start="5.1" data-duration="29.9" data-layout-allow-overflow viewBox="0 0 235 390" aria-label="An eager village guard">
+        <g id="ep-village-a">
+          <path d="M67 222 L51 360 L97 360 L115 272 L143 360 L187 360 L170 216Z" fill="#e36848" stroke="#24352d" stroke-width="11"/>
+          <circle cx="121" cy="132" r="77" fill="#b97456" stroke="#24352d" stroke-width="11"/>
+          <path d="M46 105 Q63 36 128 45 Q188 49 198 111 L173 125 Q146 90 80 120Z" fill="#4a372d" stroke="#24352d" stroke-width="9"/>
+          <ellipse cx="96" cy="139" rx="8" ry="11" fill="#24352d"/><ellipse cx="145" cy="137" rx="8" ry="11" fill="#24352d"/>
+          <path id="ep-villager-mouth" d="M93 178 Q121 190 149 174" fill="none" stroke="#24352d" stroke-width="8"/>
+          <path id="ep-villager-arm" d="M170 232 Q211 207 200 149 L218 126 Q240 198 196 267" fill="#b97456" stroke="#24352d" stroke-width="11"/>
+        </g>
+      </svg>
+      <svg id="ep-villagers2" class="villager-b clip" data-start="5.35" data-duration="29.65" data-layout-allow-overflow viewBox="0 0 230 365" aria-label="A nervous village guard">
+        <g id="ep-village-b">
+          <path d="M64 211 L52 337 L95 337 L113 258 L138 337 L182 337 L167 208Z" fill="#e6bb4f" stroke="#24352d" stroke-width="11"/>
+          <circle cx="113" cy="127" r="71" fill="#e5b88a" stroke="#24352d" stroke-width="11"/>
+          <path d="M43 106 Q55 42 113 43 Q174 44 184 107 L163 114 Q130 87 65 118Z" fill="#584239" stroke="#24352d" stroke-width="9"/>
+          <circle cx="88" cy="134" r="9" fill="#24352d"/><circle cx="138" cy="134" r="9" fill="#24352d"/>
+          <ellipse cx="113" cy="172" rx="16" ry="22" fill="#733d36"/>
+          <path id="ep-villager-arm2" d="M64 227 Q31 210 29 170 L10 148 Q-6 220 47 262" fill="#e5b88a" stroke="#24352d" stroke-width="11"/>
+        </g>
+      </svg>
+    </div>
+    <div id="ep-caption-01" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Arjun had been in this world for six minutes.</span></div>
+    <div id="ep-caption-02" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Ring the bell! It wakes the dragon so we can negotiate!</span></div>
+    <div id="ep-caption-03" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">The sign says, do not ring.</span></div>
+    <div id="ep-caption-04" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Then why is it so shiny?</span></div>
+    <div id="ep-caption-05" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Because it is a warning!</span></div>
+    <div id="ep-caption-06" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">I thought it was decoration.</span></div>
+    <div id="ep-caption-07" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Nobody touch that bell!</span></div>
+    <div id="ep-caption-08" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Who woke me?</span></div>
+    <div id="ep-caption-09" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">He did!</span></div>
+    <div id="ep-caption-10" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">I did not!</span></div>
+    <div id="ep-caption-11" class="caption clip" data-start="0" data-duration="35" data-track-index="4"><span class="caption-pill">Fine. Then who made the tea?</span></div>
+    <div id="ep-end-card" class="end-card clip" data-start="30.8" data-duration="4.2" data-track-index="5" data-layout-allow-overlap>
+      <svg class="mini-dragon" viewBox="0 0 220 165" aria-hidden="true"><path d="M22 126 Q15 41 88 43 Q132 2 186 55 Q211 94 181 143 L53 146Z" fill="#2c8459" stroke="#24352d" stroke-width="9"/><path d="M69 52 L53 5 L99 38 M147 48 L179 6 L172 65" fill="#f6c45e" stroke="#24352d" stroke-width="8"/><path d="M85 97 Q108 121 133 96" fill="none" stroke="#24352d" stroke-width="7"/></svg>
+      <h2 id="ep-end-title">THE ONLY<br/>COMPETENT<br/>MAN</h2><p>EPISODE 1 · THE WARNING BELL</p>
+    </div>
+  </div>
+    <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+    <script>
+    window.__timelines = window.__timelines || {};
+    const ep = gsap.timeline({ paused: true });
+    ep.set('#ep-sign', { rotation: -4 }, 0);
+    ep.fromTo('#ep-world', { scale: 1.06, x: 28, y: 45 }, { scale: 1, x: 0, y: 0, duration: 1.1, ease: 'power2.out' }, 0);
+    ep.fromTo('#ep-portal', { scale: 0.18, rotation: -35, opacity: 0 }, { scale: 1, rotation: -7, opacity: 1, duration: 0.7, ease: 'back.out(1.7)' }, 0);
+    ep.to('#ep-portal', { scale: 0.05, rotation: -25, opacity: 0, duration: 0.38, ease: 'power2.in' }, 3.1);
+    ep.fromTo('#ep-hero', { y: 120, rotation: -7 }, { y: 0, rotation: 0, duration: 0.75, ease: 'bounce.out' }, 0.38);
+    ep.fromTo('#ep-dragon', { y: 24, scale: 0.96 }, { y: 0, scale: 1, duration: 1.2, ease: 'sine.out' }, 0.3);
+    ep.fromTo('#ep-hook', { scale: 0.82, y: -22 }, { scale: 1, y: 0, duration: 0.38, ease: 'back.out(1.6)' }, 0.08);
+    ep.to('#ep-hook', { opacity: 0, y: -16, duration: 0.24, ease: 'power2.in' }, 3.15);
+    ep.fromTo('#ep-mayor', { y: 120, rotation: 7 }, { y: 0, rotation: 0, duration: 0.5, ease: 'back.out(1.4)' }, 2.8);
+    ep.fromTo('#ep-villagers', { x: -125, rotation: -14 }, { x: 0, rotation: 0, duration: 0.45, ease: 'power3.out' }, 5.1);
+    ep.fromTo('#ep-villagers2', { x: 110, rotation: 12 }, { x: 0, rotation: 0, duration: 0.45, ease: 'power3.out' }, 5.35);
+    ep.to('#ep-mayor-arm', { rotation: -34, transformOrigin: '80% 85%', duration: 0.18, yoyo: true, repeat: 5, ease: 'power1.inOut' }, 4.05);
+    ep.to('#ep-hero-arm', { rotation: -44, transformOrigin: '20% 15%', duration: 0.22, ease: 'power2.out' }, 8.1);
+    ep.to('#ep-sign', { rotation: 4, duration: 0.12, yoyo: true, repeat: 3, ease: 'power1.inOut' }, 8.15);
+    ep.to('#ep-villager-arm', { rotation: -54, transformOrigin: '20% 15%', duration: 0.18, yoyo: true, repeat: 5, ease: 'power1.inOut' }, 11.15);
+    ep.to('#ep-villager-arm2', { rotation: 38, transformOrigin: '20% 15%', duration: 0.21, yoyo: true, repeat: 4, ease: 'power1.inOut' }, 11.3);
+    ep.to('#ep-world', { scale: 1.09, x: -16, y: 14, duration: 0.75, ease: 'power2.inOut' }, 18.1);
+    ep.to('#ep-bell', { rotation: -18, transformOrigin: '50% 6%', duration: 0.08, yoyo: true, repeat: 7, ease: 'power1.inOut' }, 21.95);
+    ep.to('#ep-sign', { rotation: -10, x: 10, duration: 0.1, yoyo: true, repeat: 5, ease: 'power1.inOut' }, 22);
+    ep.to('#ep-dragon-eye, #ep-dragon-pupil', { opacity: 1, duration: 0.12, ease: 'none' }, 22.55);
+    ep.to('#ep-dragon', { scale: 1.04, y: -22, duration: 0.65, ease: 'power2.out' }, 22.6);
+    ep.to('#ep-world', { scale: 1.13, x: -25, y: 12, duration: 0.4, ease: 'power2.inOut' }, 22.65);
+    ep.to('#ep-world', { scale: 1.02, x: 12, y: -5, duration: 0.32, ease: 'power2.out' }, 24.8);
+    ep.to('#ep-world', { opacity: 0, duration: 0.28, ease: 'power1.out' }, 30.52);
+    ep.fromTo('#ep-end-card', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.3)' }, 30.8);
+    ep.fromTo('#ep-end-title', { y: 18 }, { y: 0, duration: 0.35, ease: 'power2.out' }, 31.05);
+    [
+      ['#ep-caption-01',0.65,4.05],['#ep-caption-02',4.05,8.75],['#ep-caption-03',8.75,11.75],
+      ['#ep-caption-04',11.75,15],['#ep-caption-05',15,17.75],['#ep-caption-06',17.75,20.5],
+      ['#ep-caption-07',20.5,22.95],['#ep-caption-08',23.1,25.6],['#ep-caption-09',25.6,26.4],
+      ['#ep-caption-10',26.5,28.55],['#ep-caption-11',28.55,33.43]
+    ].forEach(([sel,start,end]) => {
+      const target = `${sel} .caption-pill`;
+      ep.fromTo(target, { opacity: 0, scale: 0.96, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.12, ease: 'power2.out' }, start);
+      ep.to(target, { opacity: 0, duration: 0.12, ease: 'power1.in' }, end - 0.12);
+    });
+    [
+      ['#ep-mayor-mouth',4.05,4],['#ep-hero-mouth',8.75,3],['#ep-mayor-mouth',11.75,2],
+      ['#ep-hero-mouth',15,2],['#ep-mayor-mouth',17.75,3],['#ep-hero-mouth',20.5,3],
+      ['#ep-villager-mouth',25.6,2],['#ep-hero-mouth',26.5,2]
+    ].forEach(([sel,t,beats]) => ep.to(sel, { scaleY: 2.1, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: beats * 2, ease: 'power1.inOut' }, t));
+    [
+      ['#ep-mayor-mouth',4.05,15],['#ep-hero-mouth',8.75,9],['#ep-mayor-mouth',11.75,7],
+      ['#ep-hero-mouth',14.1,7],['#ep-mayor-mouth',16.25,7],['#ep-hero-mouth',18.55,7],
+      ['#ep-villager-mouth',25.6,2],['#ep-hero-mouth',26.5,5]
+    ].forEach(([sel,t,repeats]) => ep.to(sel, { scaleY: 2.4, transformOrigin: '50% 50%', duration: 0.14, yoyo: true, repeat: repeats, ease: 'power1.inOut' }, t));
+    ep.to('#ep-dragon-mouth', { scaleY: 2.5, transformOrigin: '50% 50%', duration: 0.16, yoyo: true, repeat: 6, ease: 'power1.inOut' }, 23.1);
+    ep.to('#ep-dragon-mouth', { scaleY: 2.5, transformOrigin: '50% 50%', duration: 0.16, yoyo: true, repeat: 14, ease: 'power1.inOut' }, 28.55);
+    window.__timelines.episode1 = ep;
+  </script>
+</template>

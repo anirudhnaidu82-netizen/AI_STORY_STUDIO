@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait" data-composition-variables='[{"id":"episodeTitle","type":"string","label":"Episode title","default":"THE WARNING BELL"}]'>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080,height=1920" />
+    <title>The Only Competent Man — The Warning Bell</title>
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <main id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920" data-fps="30">
+      <div id="episode1" data-composition-id="episode1" data-composition-src="compositions/episode1.html" data-track-kind="graphics" data-start="0" data-duration="35" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <audio id="score" class="clip" data-start="0" data-duration="35" data-track-index="1" data-volume="0.14" data-fade-in="0.5" data-fade-out="1.5" src="assets/audio/amazing-plan.mp3"></audio>
+      <audio id="voice01" class="clip" data-start="0.65" data-duration="3.21" data-track-index="2" data-volume="0.95" src="assets/audio/voice-01.wav"></audio>
+      <audio id="voice02" class="clip" data-start="4.05" data-duration="4.59" data-track-index="2" data-volume="0.95" src="assets/audio/voice-02.wav"></audio>
+      <audio id="voice03" class="clip" data-start="8.75" data-duration="2.89" data-track-index="2" data-volume="0.95" src="assets/audio/voice-03.wav"></audio>
+      <audio id="voice04" class="clip" data-start="11.75" data-duration="2.24" data-track-index="2" data-volume="0.95" src="assets/audio/voice-04.wav"></audio>
+      <audio id="voice05" class="clip" data-start="15" data-duration="2.04" data-track-index="2" data-volume="0.95" src="assets/audio/voice-05.wav"></audio>
+      <audio id="voice06" class="clip" data-start="17.75" data-duration="2.24" data-track-index="2" data-volume="0.95" src="assets/audio/voice-06.wav"></audio>
+      <audio id="voice07" class="clip" data-start="20.5" data-duration="2.12" data-track-index="2" data-volume="0.95" src="assets/audio/voice-07.wav"></audio>
+      <audio id="voice08" class="clip" data-start="23.1" data-duration="2.38" data-track-index="2" data-volume="1" src="assets/audio/voice-08.wav"></audio>
+      <audio id="voice09" class="clip" data-start="25.6" data-duration="0.86" data-track-index="2" data-volume="0.95" src="assets/audio/voice-09.wav"></audio>
+      <audio id="voice10" class="clip" data-start="26.5" data-duration="1.58" data-track-index="2" data-volume="0.95" src="assets/audio/voice-10.wav"></audio>
+      <audio id="voice11" class="clip" data-start="28.55" data-duration="4.88" data-track-index="2" data-volume="1" src="assets/audio/voice-11.wav"></audio>
+      <audio id="portal-sfx" class="clip" data-start="0" data-duration="1.8" data-track-index="3" data-volume="0.55" data-fade-out="0.25" src="assets/audio/portal-swish.mp3"></audio>
+      <audio id="bell-sfx" class="clip" data-start="21.9" data-duration="1" data-track-index="3" data-volume="0.7" data-fade-out="0.3" src="assets/audio/bell-clank.mp3"></audio>
+    </main>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
